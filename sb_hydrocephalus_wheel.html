@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Spin the Wheel: SB & Hydrocephalus</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background: #eef7ff;
+    padding: 20px;
+}
+
+h1 {
+    color: #145a86;
+}
+
+.wheel {
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    margin: 30px auto;
+    border: 8px solid white;
+    background: conic-gradient(
+        #2196f3 0deg 45deg,
+        #4caf50 45deg 90deg,
+        #ff9800 90deg 135deg,
+        #9c27b0 135deg 180deg,
+        #e91e63 180deg 225deg,
+        #00bcd4 225deg 270deg,
+        #8bc34a 270deg 315deg,
+        #ffc107 315deg 360deg
+    );
+    transition: transform 4s ease-out;
+}
+
+.pointer {
+    width:0;
+    height:0;
+    margin:auto;
+    border-left:20px solid transparent;
+    border-right:20px solid transparent;
+    border-bottom:35px solid #333;
+}
+
+button {
+    background:#145a86;
+    color:white;
+    border:none;
+    padding:15px 35px;
+    border-radius:30px;
+    font-size:18px;
+    cursor:pointer;
+}
+
+#result {
+    margin-top:25px;
+    font-size:20px;
+    color:#333;
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>🎡 Spin the Wheel</h1>
+
+<h2>Discover Spina Bifida & Hydrocephalus</h2>
+
+<div class="pointer"></div>
+
+<div id="wheel" class="wheel"></div>
+
+<button onclick="spin()">SPIN 🎯</button>
+
+<div id="result"></div>
+
+
+<script>
+
+const topics = [
+
+{
+title:"🧠 What are Spina Bifida & Hydrocephalus?",
+text:"Learn about these conditions, how they affect the body, and why awareness matters."
+},
+
+{
+title:"📊 Numbers Never Lie",
+text:"Explore the global, African, and Tanzanian burden of neural tube defects."
+},
+
+{
+title:"🥗 Food is the Answer",
+text:"Discover how folic acid and good nutrition before pregnancy help reduce the risk of neural tube defects."
+},
+
+{
+title:"❓ Myth or Truth?",
+text:"Test your knowledge and break common misconceptions about spina bifida and hydrocephalus."
+},
+
+{
+title:"👀 Know the Signs",
+text:"Learn warning signs that parents and caregivers should recognize early."
+},
+
+{
+title:"💧 Understanding Hydrocephalus",
+text:"Understand cerebrospinal fluid, VP shunts, treatment, and follow-up care."
+},
+
+{
+title:"❤️ Beyond the Diagnosis",
+text:"Discover stories of people living with spina bifida and hydrocephalus who continue to learn, grow, and thrive."
+},
+
+{
+title:"🌱 Every Child Has Potential",
+text:"Promote inclusion, support, rehabilitation, and opportunities for every child."
+}
+
+];
+
+
+let rotation = 0;
+
+
+function spin(){
+
+let extraSpin = Math.floor(Math.random()*360)+1440;
+
+rotation += extraSpin;
+
+document.getElementById("wheel").style.transform =
+"rotate("+rotation+"deg)";
+
+
+setTimeout(function(){
+
+let selected = topics[Math.floor(Math.random()*topics.length)];
+
+
+document.getElementById("result").innerHTML =
+"<b>"+selected.title+"</b><br><br>"+
+selected.text;
+
+},4000);
+
+}
+
+</script>
+
+
+</body>
+</html>

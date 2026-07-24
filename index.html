@@ -1,157 +1,628 @@
 <!DOCTYPE html>
-<html>
+<html lang="sw">
+
 <head>
-<title>Spin the Wheel: SB & Hydrocephalus</title>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>
+🎡 Spina Bifida & Hydrocephalus Tanzania
+</title>
+
 
 <style>
-body {
-    font-family: Arial, sans-serif;
-    text-align: center;
-    background: #eef7ff;
-    padding: 20px;
+
+body{
+
+font-family:Arial, sans-serif;
+background:#eef7ff;
+margin:0;
+padding:20px;
+text-align:center;
+
 }
 
-h1 {
-    color: #145a86;
+
+header{
+
+background:#075985;
+color:white;
+padding:25px;
+border-radius:20px;
+
 }
 
-.wheel {
-    width: 350px;
-    height: 350px;
-    border-radius: 50%;
-    margin: 30px auto;
-    border: 8px solid white;
-    background: conic-gradient(
-        #2196f3 0deg 45deg,
-        #4caf50 45deg 90deg,
-        #ff9800 90deg 135deg,
-        #9c27b0 135deg 180deg,
-        #e91e63 180deg 225deg,
-        #00bcd4 225deg 270deg,
-        #8bc34a 270deg 315deg,
-        #ffc107 315deg 360deg
-    );
-    transition: transform 4s ease-out;
+
+header h1{
+
+margin-bottom:10px;
+
 }
 
-.pointer {
-    width:0;
-    height:0;
-    margin:auto;
-    border-left:20px solid transparent;
-    border-right:20px solid transparent;
-    border-bottom:35px solid #333;
+
+
+#wheel{
+
+width:330px;
+height:330px;
+
+border-radius:50%;
+
+margin:40px auto;
+
+border:10px solid white;
+
+
+background:
+
+conic-gradient(
+
+#2196f3 0deg 45deg,
+#4caf50 45deg 90deg,
+#ff9800 90deg 135deg,
+#9c27b0 135deg 180deg,
+#e91e63 180deg 225deg,
+#00bcd4 225deg 270deg,
+#8bc34a 270deg 315deg,
+#ffc107 315deg 360deg
+
+);
+
+
+transition:transform 4s ease-out;
+
 }
 
-button {
-    background:#145a86;
-    color:white;
-    border:none;
-    padding:15px 35px;
-    border-radius:30px;
-    font-size:18px;
-    cursor:pointer;
+
+
+.pointer{
+
+width:0;
+height:0;
+
+margin:auto;
+
+border-left:25px solid transparent;
+border-right:25px solid transparent;
+
+border-bottom:40px solid #333;
+
 }
 
-#result {
-    margin-top:25px;
-    font-size:20px;
-    color:#333;
+
+
+button{
+
+background:#075985;
+color:white;
+
+border:none;
+
+padding:15px 30px;
+
+border-radius:30px;
+
+font-size:18px;
+
+cursor:pointer;
+
+margin:10px;
+
 }
+
+
+
+button:hover{
+
+background:#053b55;
+
+}
+
+
+
+#result{
+
+margin-top:25px;
+
+}
+
+
+
+.card{
+
+display:none;
+
+background:white;
+
+max-width:650px;
+
+margin:30px auto;
+
+padding:25px;
+
+border-radius:20px;
+
+text-align:left;
+
+box-shadow:0 4px 15px rgba(0,0,0,0.15);
+
+}
+
+
+
+.card h2{
+
+color:#075985;
+
+}
+
+
+.highlight{
+
+background:#e0f2fe;
+
+padding:15px;
+
+border-radius:10px;
+
+margin-top:15px;
+
+}
+
+
+li{
+
+margin-bottom:10px;
+
+}
+
+
 </style>
 
 </head>
 
+
 <body>
 
-<h1>🎡 Spin the Wheel</h1>
 
-<h2>Discover Spina Bifida & Hydrocephalus</h2>
+<header>
+
+<h1>🎡 Zungusha Gurudumu</h1>
+
+<h2>
+Jifunze Kuhusu Spina Bifida na Hydrocephalus
+</h2>
+
+
+<p>
+Kila mzunguko unafungua maarifa.
+Kila maarifa yanaweza kubadilisha maisha.
+</p>
+
+
+</header>
+
 
 <div class="pointer"></div>
 
-<div id="wheel" class="wheel"></div>
 
-<button onclick="spin()">SPIN 🎯</button>
+<div id="wheel"></div>
+
+
+<button onclick="zungusha()">
+ZUNGUSHA 🎯
+</button>
+
 
 <div id="result"></div>
 
 
+<div id="card" class="card">
+
+<h2 id="title"></h2>
+
+
+<p id="intro"></p>
+
+
+<h3>Mambo muhimu:</h3>
+
+<ul id="points"></ul>
+
+
+<div class="highlight">
+
+<b>💡 Ujumbe wa kukumbuka:</b>
+
+<p id="message"></p>
+
+</div>
+
+
+<button onclick="rudi()">
+⬅️ Rudi kwenye Gurudumu
+</button>
+
+
+</div>
 <script>
 
-const topics = [
+
+const mada = [
 
 {
-title:"🧠 What are Spina Bifida & Hydrocephalus?",
-text:"Learn about these conditions, how they affect the body, and why awareness matters."
+
+jina:"🧠 Spina Bifida na Hydrocephalus ni nini?",
+
+intro:
+`
+Spina Bifida na Hydrocephalus ni hali za kiafya zinazoweza kuanza wakati wa ukuaji wa mtoto tumboni.
+
+Spina Bifida hutokea pale ambapo uti wa mgongo wa mtoto haujafunga vizuri.
+
+Hydrocephalus hutokea pale ambapo maji yanayozunguka ubongo (CSF) yanaongezeka na kusababisha shinikizo kwenye ubongo.
+`,
+
+points:[
+
+"Spina Bifida huweza kuathiri miguu, kibofu cha mkojo na utendaji wa mwili.",
+
+"Hydrocephalus inaweza kuhitaji matibabu kama VP shunt.",
+
+"Utambuzi wa mapema na ufuatiliaji husaidia kuboresha maisha."
+
+],
+
+message:
+`
+Hali hii haimaanishi mwisho wa ndoto. Kwa msaada sahihi, watoto wanaweza kujifunza na kukua.
+`
+
 },
 
-{
-title:"📊 Numbers Never Lie",
-text:"Explore the global, African, and Tanzanian burden of neural tube defects."
-},
+
 
 {
-title:"🥗 Food is the Answer",
-text:"Discover how folic acid and good nutrition before pregnancy help reduce the risk of neural tube defects."
+
+jina:"📊 Namba Hazidanganyi",
+
+intro:
+`
+Takwimu hutusaidia kuelewa ukubwa wa tatizo.
+
+Kila namba inawakilisha mtoto, familia na safari ya maisha inayohitaji msaada.
+`,
+
+points:[
+
+"Kasoro za mirija ya fahamu huathiri watoto wengi duniani kila mwaka.",
+
+"Elimu ya afya, kinga na huduma bora zinaweza kusaidia kupunguza athari.",
+
+"Takwimu hutusaidia kuona maeneo yanayohitaji hatua zaidi."
+
+],
+
+message:
+`
+Ikiwa tatizo bado linaendelea, tunahitaji kuimarisha elimu, kinga na huduma za afya.
+`
+
 },
 
-{
-title:"❓ Myth or Truth?",
-text:"Test your knowledge and break common misconceptions about spina bifida and hydrocephalus."
-},
+
 
 {
-title:"👀 Know the Signs",
-text:"Learn warning signs that parents and caregivers should recognize early."
+
+jina:"🥗 Chakula ni Jibu",
+
+intro:
+`
+Lishe bora ni sehemu muhimu ya afya ya mama na mtoto.
+
+Asidi ya foliki (Folic Acid) ni vitamini muhimu katika ukuaji wa ubongo na uti wa mgongo wa mtoto.
+`,
+
+points:[
+
+"Folic acid inapendekezwa kabla na wakati wa mwanzo wa ujauzito.",
+
+"Vyakula vyenye folate ni pamoja na mboga za majani, maharage na karanga.",
+
+"Huduma za kliniki mapema husaidia mama kupata ushauri sahihi."
+
+],
+
+message:
+`
+Kinga huanza kabla mtoto hajazaliwa.
+`
+
 },
 
-{
-title:"💧 Understanding Hydrocephalus",
-text:"Understand cerebrospinal fluid, VP shunts, treatment, and follow-up care."
-},
+
 
 {
-title:"❤️ Beyond the Diagnosis",
-text:"Discover stories of people living with spina bifida and hydrocephalus who continue to learn, grow, and thrive."
+
+jina:"❓ Hadithi au Ukweli?",
+
+intro:
+`
+Jamii inaweza kuwa na imani mbalimbali kuhusu Spina Bifida na Hydrocephalus.
+
+Elimu sahihi husaidia kuondoa hofu na unyanyapaa.
+`,
+
+points:[
+
+"Hadithi: Spina Bifida ni laana.",
+
+"Ukweli: Ni hali ya kitabibu inayotokea wakati wa ukuaji wa mtoto.",
+
+"Familia zinahitaji msaada na uelewa, si lawama."
+
+],
+
+message:
+`
+Maarifa hubadilisha mtazamo na hujenga jamii yenye msaada.
+`
+
 },
 
+
+
 {
-title:"🌱 Every Child Has Potential",
-text:"Promote inclusion, support, rehabilitation, and opportunities for every child."
+
+jina:"👀 Tambua Dalili",
+
+intro:
+`
+Kutambua dalili mapema kunaweza kusaidia mtoto kupata huduma kwa wakati.
+`,
+
+points:[
+
+"Uvimbe au uwazi usio wa kawaida kwenye mgongo wa mtoto.",
+
+"Udhaifu wa miguu au changamoto za kutembea.",
+
+"Kichwa kukua haraka, kutapika au degedege kwa mtoto mwenye Hydrocephalus."
+
+],
+
+message:
+`
+Ukiona dalili zinazotia wasiwasi, tafuta ushauri wa mtaalamu wa afya.
+`
+
+},
+
+
+
+{
+
+jina:"💧 Kuelewa Hydrocephalus",
+
+intro:
+`
+Hydrocephalus ni kuongezeka kwa maji yanayozunguka ubongo na kusababisha shinikizo.
+`,
+
+points:[
+
+"CSF ni maji maalumu yanayolinda ubongo na uti wa mgongo.",
+
+"VP shunt husaidia kutoa maji yaliyoongezeka.",
+
+"Ufuatiliaji wa mara kwa mara ni muhimu."
+
+],
+
+message:
+`
+Matibabu na uangalizi vinaweza kusaidia mtu kuishi maisha yenye uwezo.
+`
+
+},
+
+
+
+{
+
+jina:"❤️ Zaidi ya Utambuzi",
+
+intro:
+`
+Mtu anayeishi na Spina Bifida au Hydrocephalus ni zaidi ya hali yake ya kiafya.
+`,
+
+points:[
+
+"Anaweza kwenda shule.",
+
+"Anaweza kufanya kazi na kushiriki kwenye jamii.",
+
+"Msaada wa familia na jamii huleta tofauti kubwa."
+
+],
+
+message:
+`
+Kila mtu ana uwezo, vipaji na ndoto zinazostahili nafasi.
+`
+
+},
+
+
+
+{
+
+jina:"🌱 Kila Mtoto Ana Uwezo",
+
+intro:
+`
+Watoto wote wanastahili nafasi ya kujifunza, kukua na kufikia uwezo wao.
+`,
+
+points:[
+
+"Elimu inapaswa kupatikana kwa kila mtoto.",
+
+"Ujumuishaji hujenga jamii yenye usawa.",
+
+"Msaada wa mapema huongeza nafasi za mafanikio."
+
+],
+
+message:
+`
+Mtoto hahitaji huruma pekee. Anahitaji nafasi, upendo na fursa.
+`
+
 }
+
 
 ];
 
 
-let rotation = 0;
+
+let mzunguko = 0;
 
 
-function spin(){
 
-let extraSpin = Math.floor(Math.random()*360)+1440;
+function zungusha(){
 
-rotation += extraSpin;
 
-document.getElementById("wheel").style.transform =
-"rotate("+rotation+"deg)";
+let degree = Math.floor(Math.random()*360)+1440;
+
+
+mzunguko += degree;
+
+
+document.getElementById("wheel")
+.style.transform =
+"rotate("+mzunguko+"deg)";
+
 
 
 setTimeout(function(){
 
-let selected = topics[Math.floor(Math.random()*topics.length)];
+
+let chaguo =
+mada[Math.floor(Math.random()*mada.length)];
+
 
 
 document.getElementById("result").innerHTML =
-"<b>"+selected.title+"</b><br><br>"+
-selected.text;
+
+`
+
+<h2>${chaguo.jina}</h2>
+
+<p>
+${chaguo.intro.substring(0,180)}...
+</p>
+
+
+<button onclick="fungua('${chaguo.jina}')">
+
+JIFUNZE ZAIDI →
+
+</button>
+
+`;
+
+
 
 },4000);
 
+
 }
+
+
+function fungua(madaIliyopo){
+
+
+let chaguo = mada.find(
+item => item.jina === madaIliyopo
+);
+
+
+
+document.getElementById("wheel").style.display="none";
+
+document.querySelector(".pointer").style.display="none";
+
+
+document.getElementById("result").style.display="none";
+
+
+
+document.getElementById("card").style.display="block";
+
+
+
+document.getElementById("title").innerHTML =
+chaguo.jina;
+
+
+
+document.getElementById("intro").innerHTML =
+chaguo.intro;
+
+
+
+let list = "";
+
+
+
+chaguo.points.forEach(function(point){
+
+list += "<li>✅ " + point + "</li>";
+
+});
+
+
+
+document.getElementById("points").innerHTML =
+list;
+
+
+
+document.getElementById("message").innerHTML =
+chaguo.message;
+
+
+
+}
+
+
+
+function rudi(){
+
+
+document.getElementById("wheel").style.display="block";
+
+
+document.querySelector(".pointer").style.display="block";
+
+
+document.getElementById("result").style.display="block";
+
+
+document.getElementById("card").style.display="none";
+
+
+}
+
+
 
 </script>
 
 
 </body>
+
 </html>
